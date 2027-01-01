@@ -1,0 +1,220 @@
+.enquiryClosing {
+  scroll-margin-top: -22px;
+  padding: clamp(48px, 6vw, 88px) 0;
+}
+
+.enquiryClosingInner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(32px, 5vw, 76px);
+}
+
+.enquiryClosingCopy {
+  max-width: 520px;
+  padding-top: 12px;
+}
+
+.enquiryClosingCopy .label {
+  margin-bottom: 14px;
+}
+
+.enquiryClosingCopy h2 {
+  margin: 0 0 30px;
+  font-size: clamp(48px, 4.7vw, 68px);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.enquiryClosingCopy h3 {
+  margin-bottom: 12px;
+  font-size: clamp(21px, 2vw, 27px);
+  letter-spacing: -0.03em;
+}
+
+.enquiryClosingCopy p {
+  margin: 0 0 16px;
+  max-width: 440px;
+}
+
+.enquiryClosingCopy .enquiryClosingNote {
+  color: #d4c8df;
+  font-size: 14px;
+}
+
+.enquiryClosing .contactForm {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid #c8adff42;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #211a2be8, #15111bd9);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 26px 80px #0006, 0 0 50px #9962d51c;
+}
+
+.enquiryClosing .contactForm h3 {
+  font-size: clamp(24px, 2.1vw, 30px);
+}
+
+.contactForm .contactFormIntro {
+  margin: 8px 0 22px;
+}
+
+.enquiryClosing .contactFormIntro {
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.enquiryClosing .fieldGrid {
+  gap: 18px 16px;
+}
+
+.enquiryClosing .fieldGrid label {
+  min-width: 0;
+  color: #e8e1ed;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.enquiryClosing .fieldGrid input,
+.enquiryClosing .fieldGrid select,
+.enquiryClosing .fieldGrid textarea {
+  min-height: 50px;
+  padding: 13px 14px;
+  border: 1px solid #c8adff30;
+  border-radius: 11px;
+  background: #100c16b8;
+  color: var(--ink);
+  font-size: 15px;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.enquiryClosing .fieldGrid textarea {
+  min-height: 138px;
+  line-height: 1.55;
+}
+
+.enquiryClosing .fieldGrid input::placeholder,
+.enquiryClosing .fieldGrid textarea::placeholder {
+  color: #aaa0b4;
+  opacity: 1;
+}
+
+.enquiryClosing .fieldGrid input:focus,
+.enquiryClosing .fieldGrid select:focus,
+.enquiryClosing .fieldGrid textarea:focus {
+  border-color: #b69bff;
+  background: #17101e;
+  box-shadow: 0 0 0 3px #b69bff24;
+}
+
+.enquiryClosing .contactDeliveryNotice {
+  margin: 16px 0 0;
+  font-size: 13px;
+}
+
+.enquiryClosing .contactForm > .btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 22px;
+  border-radius: 12px;
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.enquiryClosing .contactForm > .btn:hover {
+  box-shadow: 0 10px 30px #b184e536;
+}
+
+.enquiryClosing .contactForm > .btn:active {
+  transform: scale(0.99);
+}
+
+.enquiryClosing .contactForm output {
+  min-height: 1.5em;
+  font-size: 14px;
+}
+
+.enquiryClosing[data-revealed="true"] .enquiryClosingCopy .label {
+  animation: enquiryFadeUp 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.enquiryClosing[data-revealed="true"] .enquiryClosingCopy h2 {
+  animation: enquiryFadeUp 780ms 80ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.enquiryClosing[data-revealed="true"] .enquiryClosingCopy h3,
+.enquiryClosing[data-revealed="true"] .enquiryClosingCopy p {
+  animation: enquiryFadeUp 720ms 160ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.enquiryClosing[data-revealed="true"] .contactForm {
+  animation: enquiryFadeUp 850ms 120ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes enquiryFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .enquiryClosingInner {
+    gap: 32px;
+  }
+}
+
+@media (max-width: 740px) {
+  .enquiryClosing {
+    padding: 46px 0;
+  }
+
+  .enquiryClosingInner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .enquiryClosingCopy {
+    padding-top: 0;
+  }
+
+  .enquiryClosingCopy h2 {
+    margin-bottom: 24px;
+    font-size: clamp(40px, 10.5vw, 56px);
+  }
+
+  .enquiryClosing .contactForm {
+    padding: 20px;
+  }
+
+  .enquiryClosing .fieldGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .enquiryClosing .fieldGrid input,
+  .enquiryClosing .fieldGrid select,
+  .enquiryClosing .fieldGrid textarea {
+    min-height: 50px;
+    font-size: 16px;
+  }
+
+  .enquiryClosing .fieldGrid .wide {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enquiryClosing[data-revealed="true"] .enquiryClosingCopy .label,
+  .enquiryClosing[data-revealed="true"] .enquiryClosingCopy h2,
+  .enquiryClosing[data-revealed="true"] .enquiryClosingCopy h3,
+  .enquiryClosing[data-revealed="true"] .enquiryClosingCopy p,
+  .enquiryClosing[data-revealed="true"] .contactForm {
+    animation: none;
+  }
+}
